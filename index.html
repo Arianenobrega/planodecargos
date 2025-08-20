@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Cargos e Carreira - Duo Contabilidade Digital 2025</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5em;
+            margin: 0;
+            font-weight: 300;
+        }
+        
+        .header .subtitle {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        
+        .career-stairs {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .stair-step {
+            display: flex;
+            align-items: stretch;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .step-level {
+            min-width: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            border-radius: 15px 0 0 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-level::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .level-1 { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+        .level-2 { background: linear-gradient(135deg, #feca57, #ff9f43); }
+        .level-3 { background: linear-gradient(135deg, #48dbfb, #0abde3); }
+        .level-4 { background: linear-gradient(135deg, #1dd1a1, #10ac84); }
+        .level-5 { background: linear-gradient(135deg, #a55eea, #8b5cf6); }
+        
+        .level-number {
+            font-size: 2em;
+            font-weight: 900;
+        }
+        
+        .level-name {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .positions-container {
+            flex: 1;
+            background: #f8fafc;
+            border-radius: 0 15px 15px 0;
+            padding: 25px;
+            border-left: 4px solid;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .level-1 .positions-container { border-left-color: #ff6b6b; }
+        .level-2 .positions-container { border-left-color: #feca57; }
+        .level-3 .positions-container { border-left-color: #48dbfb; }
+        .level-4 .positions-container { border-left-color: #1dd1a1; }
+        .level-5 .positions-container { border-left-color: #a55eea; }
+        
+        .position-tag {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 140px;
+            text-align: center;
+        }
+        
+        .position-tag:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+        
+        .position-title {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.95em;
+            margin-bottom: 5px;
+        }
+        
+        .position-level {
+            font-size: 0.8em;
+            color: #718096;
+            background: #edf2f7;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .position-salary {
+            font-weight: 700;
+            color: #1a365d;
+            font-size: 1em;
+            background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+            padding: 5px 12px;
+            border-radius: 15px;
+            border: 1px solid #81e6d9;
+        }
+        
+        .special-tag {
+            background: linear-gradient(135deg, #fed7d7, #feb2b2);
+            border: 2px solid #fc8181;
+        }
+        
+        .top-tag {
+            background: linear-gradient(135deg, #e9d8fd, #d6bcfa);
+            border: 2px solid #a78bfa;
+            transform: scale(1.1);
+        }
+        
+        .progression-arrow {
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #cbd5e0;
+            z-index: 10;
+        }
+        
+        .benefits-section {
+            margin-top: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+        }
+        
+        .benefits-title {
+            text-align: center;
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .benefits-subtitle {
+            text-align: center;
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .benefits-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .benefit-emoji {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .benefit-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .benefit-desc {
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .stair-step {
+                flex-direction: column;
+            }
+            
+            .step-level {
+                border-radius: 15px 15px 0 0;
+                min-width: auto;
+            }
+            
+            .positions-container {
+                border-radius: 0 0 15px 15px;
+                border-left: none;
+                border-top: 4px solid;
+            }
+            
+            .progression-arrow {
+                display: none;
+            }
+            
+            .benefits-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Plano de Cargos e Carreira</h1>
+            <div class="subtitle">Duo Contabilidade Digital - 2025</div>
+        </div>
+        
+        <div class="career-stairs">
+            <!-- Nível 5 - Topo -->
+            <div class="stair-step">
+                <div class="step-level level-5">
+                    <div class="level-number">N5</div>
+                    <div class="level-name">GESTÃO</div>
+                </div>
+                <div class="positions-container">
+                    <div class="position-tag top-tag">
+                        <div class="position-title">GERENTE</div>
+                        <div class="position-salary">R$ 5.210,00</div>
+                    </div>
+                </div>
+                <div class="progression-arrow">⬇️</div>
+            </div>
+            
+            <!-- Nível 4 -->
+            <div class="stair-step">
+                <div class="step-level level-4">
+                    <div class="level-number">N4</div>
+                    <div class="level-name">COORDENAÇÃO</div>
+                </div>
+                <div class="positions-container">
+                    <div class="position-tag">
+                        <div class="position-title">COORDENADOR</div>
+                        <div class="position-level">Júnior</div>
+                        <div class="position-salary">R$ 3.710,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">COORDENADOR</div>
+                        <div class="position-level">Pleno</div>
+                        <div class="position-salary">R$ 4.160,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">COORDENADOR</div>
+                        <div class="position-level">Sênior</div>
+                        <div class="position-salary">R$ 4.620,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">ESPECIALISTA</div>
+                        <div class="position-level">Júnior</div>
+                        <div class="position-salary">R$ 3.710,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">ESPECIALISTA</div>
+                        <div class="position-level">Pleno</div>
+                        <div class="position-salary">R$ 4.160,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">ESPECIALISTA</div>
+                        <div class="position-level">Sênior</div>
+                        <div class="position-salary">R$ 4.620,00</div>
+                    </div>
+                </div>
+                <div class="progression-arrow">⬇️</div>
+            </div>
+            
+            <!-- Nível 3 -->
+            <div class="stair-step">
+                <div class="step-level level-3">
+                    <div class="level-number">N3</div>
+                    <div class="level-name">ANALISTA</div>
+                </div>
+                <div class="positions-container">
+                    <div class="position-tag">
+                        <div class="position-title">ANALISTA</div>
+                        <div class="position-level">Júnior</div>
+                        <div class="position-salary">R$ 2.570,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">ANALISTA</div>
+                        <div class="position-level">Pleno</div>
+                        <div class="position-salary">R$ 2.840,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">ANALISTA</div>
+                        <div class="position-level">Sênior</div>
+                        <div class="position-salary">R$ 3.200,00</div>
+                    </div>
+                </div>
+                <div class="progression-arrow">⬇️</div>
+            </div>
+            
+            <!-- Nível 2 -->
+            <div class="stair-step">
+                <div class="step-level level-2">
+                    <div class="level-number">N2</div>
+                    <div class="level-name">ASSISTENTE</div>
+                </div>
+                <div class="positions-container">
+                    <div class="position-tag">
+                        <div class="position-title">ASSISTENTE</div>
+                        <div class="position-level">Júnior</div>
+                        <div class="position-salary">R$ 2.070,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">ASSISTENTE</div>
+                        <div class="position-level">Pleno</div>
+                        <div class="position-salary">R$ 2.310,00</div>
+                    </div>
+                </div>
+                <div class="progression-arrow">⬇️</div>
+            </div>
+            
+            <!-- Nível 1 -->
+            <div class="stair-step">
+                <div class="step-level level-1">
+                    <div class="level-number">N1</div>
+                    <div class="level-name">INICIAL</div>
+                </div>
+                <div class="positions-container">
+                    <div class="position-tag special-tag">
+                        <div class="position-title">ESTAGIÁRIO</div>
+                        <div class="position-salary">R$ 1.200,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">AUXILIAR</div>
+                        <div class="position-level">Júnior</div>
+                        <div class="position-salary">R$ 1.650,00</div>
+                    </div>
+                    <div class="position-tag">
+                        <div class="position-title">AUXILIAR</div>
+                        <div class="position-level">Pleno</div>
+                        <div class="position-salary">R$ 1.850,00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Benefícios -->
+        <div class="benefits-section">
+            <div class="benefits-title">🎁 Seus Benefícios</div>
+            <div class="benefits-subtitle">Cuidamos de você em todos os aspectos</div>
+            
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <span class="benefit-emoji">🦷</span>
+                    <div class="benefit-title">Plano Dentário</div>
+                    <div class="benefit-desc">Cobertura completa pela Amil para cuidar do seu sorriso</div>
+                </div>
+                
+                <div class="benefit-item">
+                    <span class="benefit-emoji">💪</span>
+                    <div class="benefit-title">Wellhub</div>
+                    <div class="benefit-desc">Academias, studios e apps para seu bem-estar físico e mental</div>
+                </div>
+                
+                <div class="benefit-item">
+                    <span class="benefit-emoji">🍽️</span>
+                    <div class="benefit-title">Vale Alimentação</div>
+                    <div class="benefit-desc">R$ 15,50 por dia útil para suas refeições</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
